@@ -139,6 +139,9 @@ Method | HTTP request | Description
 [**facilityRelationshipNovaStaffInvite**](MetricsApi.md#facilityrelationshipnovastaffinvite) | **POST** /facility/relationship/nova/staff/invite | Invite a nova staff member by email
 [**facilityRelationshipNovaStaffReactivate**](MetricsApi.md#facilityrelationshipnovastaffreactivate) | **POST** /facility/relationship/nova/staff/{facilityRelationshipId}/reactivate | Reactivate a facility relationship
 [**facilityRelationshipNovaStaffUpdate**](MetricsApi.md#facilityrelationshipnovastaffupdate) | **PUT** /facility/relationship/nova/staff/{facilityRelationshipId} | Update a Nova staff relationship and profile fields
+[**facilityRelationshipOnboardingReset**](MetricsApi.md#facilityrelationshiponboardingreset) | **DELETE** /facility/relationship/onboarding | Clear the session user&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingShow**](MetricsApi.md#facilityrelationshiponboardingshow) | **GET** /facility/relationship/onboarding | Show the session user&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingUpdate**](MetricsApi.md#facilityrelationshiponboardingupdate) | **PUT** /facility/relationship/onboarding | Record the session user&#39;s staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
 [**facilityRelationshipRequestFacilityCreate**](MetricsApi.md#facilityrelationshiprequestfacilitycreate) | **POST** /facility/relationship-request | Create a facility relationship request (Facility to User)
 [**facilityRelationshipRequestFacilityList**](MetricsApi.md#facilityrelationshiprequestfacilitylist) | **GET** /facility/relationship-request/list | List facility relationship requests (User to Facility)
 [**facilityRelationshipRequestFacilityShow**](MetricsApi.md#facilityrelationshiprequestfacilityshow) | **GET** /facility/relationship-request | Show a facility relationship request (User to Facility)
@@ -316,7 +319,7 @@ Method | HTTP request | Description
 [**strengthExerciseVariantDelete**](MetricsApi.md#strengthexercisevariantdelete) | **DELETE** /strength-exercise/variant/{id} | Delete a strength exercise variant
 [**strengthExerciseVariantList**](MetricsApi.md#strengthexercisevariantlist) | **GET** /strength-exercise/variant/list | List strength exercise variants
 [**strengthExerciseVariantShow**](MetricsApi.md#strengthexercisevariantshow) | **GET** /strength-exercise/variant | Show a strength exercise variant
-[**strengthExerciseVariantUpdate**](MetricsApi.md#strengthexercisevariantupdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant
+[**strengthExerciseVariantUpdate**](MetricsApi.md#strengthexercisevariantupdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
 [**strengthMachineDataSetCreate**](MetricsApi.md#strengthmachinedatasetcreate) | **POST** /strength-machine-data-set | Create a strength machine data set
 [**strengthMachineDataSetCreateA500**](MetricsApi.md#strengthmachinedatasetcreatea500) | **POST** /strength-machine-data-set/a500 | Create a strength machine data set from an A500 machine
 [**strengthMachineDataSetDelete**](MetricsApi.md#strengthmachinedatasetdelete) | **DELETE** /strength-machine-data-set/{id} | Delete a strength machine data set
@@ -7064,6 +7067,152 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**FacilityRelationshipResponse**](FacilityRelationshipResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **facilityRelationshipOnboardingReset**
+> FacilityRelationshipOnboardingResponse facilityRelationshipOnboardingReset(apiVersion)
+
+Clear the session user's staff onboarding progress at the session facility
+
+1
+
+### Example
+```dart
+import 'package:keiser_metrics_sdk/api.dart';
+// TODO Configure HTTP basic authorization: bearerAuth
+//defaultApiClient.getAuthentication<HttpBasicAuth>('bearerAuth').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('bearerAuth').password = 'YOUR_PASSWORD';
+
+final api = MetricsApi metricsApi = MetricsApi();
+final String apiVersion = apiVersion_example; // String | 
+
+try {
+    final response = metricsApi.facilityRelationshipOnboardingReset(apiVersion);
+    print(response);
+} catch on DioError (e) {
+    print('Exception when calling MetricsApi->facilityRelationshipOnboardingReset: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **apiVersion** | **String**|  | [optional] 
+
+### Return type
+
+[**FacilityRelationshipOnboardingResponse**](FacilityRelationshipOnboardingResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **facilityRelationshipOnboardingShow**
+> FacilityRelationshipOnboardingResponse facilityRelationshipOnboardingShow(apiVersion)
+
+Show the session user's staff onboarding progress at the session facility
+
+1
+
+### Example
+```dart
+import 'package:keiser_metrics_sdk/api.dart';
+// TODO Configure HTTP basic authorization: bearerAuth
+//defaultApiClient.getAuthentication<HttpBasicAuth>('bearerAuth').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('bearerAuth').password = 'YOUR_PASSWORD';
+
+final api = MetricsApi metricsApi = MetricsApi();
+final String apiVersion = apiVersion_example; // String | 
+
+try {
+    final response = metricsApi.facilityRelationshipOnboardingShow(apiVersion);
+    print(response);
+} catch on DioError (e) {
+    print('Exception when calling MetricsApi->facilityRelationshipOnboardingShow: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **apiVersion** | **String**|  | [optional] 
+
+### Return type
+
+[**FacilityRelationshipOnboardingResponse**](FacilityRelationshipOnboardingResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **facilityRelationshipOnboardingUpdate**
+> FacilityRelationshipOnboardingResponse facilityRelationshipOnboardingUpdate(closed, dismissed, state, step, apiVersion)
+
+Record the session user's staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
+
+1
+
+### Example
+```dart
+import 'package:keiser_metrics_sdk/api.dart';
+// TODO Configure HTTP basic authorization: bearerAuth
+//defaultApiClient.getAuthentication<HttpBasicAuth>('bearerAuth').username = 'YOUR_USERNAME'
+//defaultApiClient.getAuthentication<HttpBasicAuth>('bearerAuth').password = 'YOUR_PASSWORD';
+
+final api = MetricsApi metricsApi = MetricsApi();
+final bool closed = true; // bool | 
+final bool dismissed = true; // bool | 
+final String state = state_example; // String | Allowed values: done, skipped
+final String step = step_example; // String | Allowed values: facilitySettings, registerEquipment, inviteTeam, addMembers, coreTraining
+final String apiVersion = apiVersion_example; // String | 
+
+try {
+    final response = metricsApi.facilityRelationshipOnboardingUpdate(closed, dismissed, state, step, apiVersion);
+    print(response);
+} catch on DioError (e) {
+    print('Exception when calling MetricsApi->facilityRelationshipOnboardingUpdate: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **closed** | **bool**|  | [optional] 
+ **dismissed** | **bool**|  | [optional] 
+ **state** | **String**| Allowed values: done, skipped | [optional] 
+ **step** | **String**| Allowed values: facilitySettings, registerEquipment, inviteTeam, addMembers, coreTraining | [optional] 
+ **apiVersion** | **String**|  | [optional] 
+
+### Return type
+
+[**FacilityRelationshipOnboardingResponse**](FacilityRelationshipOnboardingResponse.md)
 
 ### Authorization
 
@@ -16546,7 +16695,7 @@ Name | Type | Description  | Notes
 # **strengthExerciseVariantUpdate**
 > StrengthExerciseVariantResponse strengthExerciseVariantUpdate(equipmentMechanicalMovement, id, variant, attachment, instructionalImage, instructionalVideo, apiVersion)
 
-Update a strength exercise variant
+Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
 
 1
 
@@ -19623,7 +19772,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **workoutSetCreate**
-> StrengthMachineDataSetResponse workoutSetCreate(clientSetId, userId, startedAt, workoutSetData, apiVersion, exerciseId)
+> StrengthMachineDataSetResponse workoutSetCreate(clientSetId, userId, startedAt, workoutSetData, apiVersion, exerciseId, exerciseVariantId)
 
 Create a workout set from an Apollo Display device (machine-token auth).
 
@@ -19642,10 +19791,11 @@ final num userId = 8.14; // num |
 final DateTime startedAt = 2013-10-20T19:20:30+01:00; // DateTime | 
 final MultipartFile workoutSetData = BINARY_DATA_HERE; // MultipartFile | gzip-compressed JSON (application/gzip)
 final String apiVersion = apiVersion_example; // String | 
-final num exerciseId = 8.14; // num | 
+final num exerciseId = 8.14; // num | Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves.
+final num exerciseVariantId = 8.14; // num | Strength exercise variant id. Takes precedence over exerciseId; the set's exercise is taken from the variant.
 
 try {
-    final response = metricsApi.workoutSetCreate(clientSetId, userId, startedAt, workoutSetData, apiVersion, exerciseId);
+    final response = metricsApi.workoutSetCreate(clientSetId, userId, startedAt, workoutSetData, apiVersion, exerciseId, exerciseVariantId);
     print(response);
 } catch on DioError (e) {
     print('Exception when calling MetricsApi->workoutSetCreate: $e\n');
@@ -19661,7 +19811,8 @@ Name | Type | Description  | Notes
  **startedAt** | **DateTime**|  | 
  **workoutSetData** | **MultipartFile**| gzip-compressed JSON (application/gzip) | 
  **apiVersion** | **String**|  | [optional] 
- **exerciseId** | **num**|  | [optional] 
+ **exerciseId** | **num**| Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves. | [optional] 
+ **exerciseVariantId** | **num**| Strength exercise variant id. Takes precedence over exerciseId; the set's exercise is taken from the variant. | [optional] 
 
 ### Return type
 
@@ -19846,7 +19997,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **workoutSetUpdate**
-> StrengthMachineDataSetResponse workoutSetUpdate(strengthMachineDataSetId, userId, workoutSetData, apiVersion, exerciseId)
+> StrengthMachineDataSetResponse workoutSetUpdate(strengthMachineDataSetId, userId, workoutSetData, apiVersion, exerciseId, exerciseVariantId)
 
 Update an existing workout set from an Apollo Display device (machine-token auth).
 
@@ -19864,10 +20015,11 @@ final num strengthMachineDataSetId = 8.14; // num |
 final num userId = 8.14; // num | 
 final MultipartFile workoutSetData = BINARY_DATA_HERE; // MultipartFile | gzip-compressed JSON (application/gzip)
 final String apiVersion = apiVersion_example; // String | 
-final num exerciseId = 8.14; // num | 
+final num exerciseId = 8.14; // num | Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves.
+final num exerciseVariantId = 8.14; // num | Strength exercise variant id. Takes precedence over exerciseId; the set's exercise is taken from the variant.
 
 try {
-    final response = metricsApi.workoutSetUpdate(strengthMachineDataSetId, userId, workoutSetData, apiVersion, exerciseId);
+    final response = metricsApi.workoutSetUpdate(strengthMachineDataSetId, userId, workoutSetData, apiVersion, exerciseId, exerciseVariantId);
     print(response);
 } catch on DioError (e) {
     print('Exception when calling MetricsApi->workoutSetUpdate: $e\n');
@@ -19882,7 +20034,8 @@ Name | Type | Description  | Notes
  **userId** | **num**|  | 
  **workoutSetData** | **MultipartFile**| gzip-compressed JSON (application/gzip) | 
  **apiVersion** | **String**|  | [optional] 
- **exerciseId** | **num**|  | [optional] 
+ **exerciseId** | **num**| Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves. | [optional] 
+ **exerciseVariantId** | **num**| Strength exercise variant id. Takes precedence over exerciseId; the set's exercise is taken from the variant. | [optional] 
 
 ### Return type
 

@@ -69,6 +69,12 @@ StrengthMachineDataSetData _$StrengthMachineDataSetDataFromJson(
               (v) => v == null
                   ? null
                   : StrengthExerciseData.fromJson(v as Map<String, dynamic>)),
+          strengthExerciseVariant: $checkedConvert(
+              'strengthExerciseVariant',
+              (v) => v == null
+                  ? null
+                  : StrengthExerciseVariantData.fromJson(
+                      v as Map<String, dynamic>)),
           a500DataSet: $checkedConvert(
               'a500DataSet',
               (v) => v == null
@@ -95,6 +101,7 @@ StrengthMachineDataSetData _$StrengthMachineDataSetDataFromJson(
                   ? null
                   : FacilityStrengthMachineData.fromJson(
                       v as Map<String, dynamic>)),
+          modelNumber: $checkedConvert('modelNumber', (v) => v as String?),
         );
         return val;
       },
@@ -137,12 +144,15 @@ Map<String, dynamic> _$StrengthMachineDataSetDataToJson(
   writeNotNull('test', instance.test?.toJson());
   writeNotNull('strengthMachine', instance.strengthMachine?.toJson());
   writeNotNull('strengthExercise', instance.strengthExercise?.toJson());
+  writeNotNull(
+      'strengthExerciseVariant', instance.strengthExerciseVariant?.toJson());
   writeNotNull('a500DataSet', instance.a500DataSet?.toJson());
   writeNotNull('a400DataSet', instance.a400DataSet?.toJson());
   writeNotNull('session', instance.session?.toJson());
   writeNotNull('profile', instance.profile?.toJson());
   writeNotNull(
       'facilityStrengthMachine', instance.facilityStrengthMachine?.toJson());
+  writeNotNull('modelNumber', instance.modelNumber);
   return val;
 }
 

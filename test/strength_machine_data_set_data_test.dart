@@ -132,6 +132,11 @@ void main() {
       // TODO
     });
 
+    // StrengthExerciseVariantData strengthExerciseVariant
+    test('to test the property `strengthExerciseVariant`', () async {
+      // TODO
+    });
+
     // A500DataSetData a500DataSet
     test('to test the property `a500DataSet`', () async {
       // TODO
@@ -154,6 +159,11 @@ void main() {
 
     // FacilityStrengthMachineData facilityStrengthMachine
     test('to test the property `facilityStrengthMachine`', () async {
+      // TODO
+    });
+
+    // String modelNumber
+    test('to test the property `modelNumber`', () async {
       // TODO
     });
 

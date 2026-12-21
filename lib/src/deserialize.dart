@@ -102,6 +102,9 @@ import 'package:keiser_metrics_sdk/src/model/facility_profile_data.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_profile_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_data.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_nova_staff_invite_response.dart';
+import 'package:keiser_metrics_sdk/src/model/facility_relationship_onboarding_data.dart';
+import 'package:keiser_metrics_sdk/src/model/facility_relationship_onboarding_facility_data.dart';
+import 'package:keiser_metrics_sdk/src/model/facility_relationship_onboarding_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_request_data.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_request_list_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_request_list_response_meta.dart';
@@ -185,6 +188,7 @@ import 'package:keiser_metrics_sdk/src/model/o_auth_service_list_response_meta.d
 import 'package:keiser_metrics_sdk/src/model/o_auth_service_response.dart';
 import 'package:keiser_metrics_sdk/src/model/oauth_response.dart';
 import 'package:keiser_metrics_sdk/src/model/oauth_token_response.dart';
+import 'package:keiser_metrics_sdk/src/model/onboarding_step_states.dart';
 import 'package:keiser_metrics_sdk/src/model/power_regression.dart';
 import 'package:keiser_metrics_sdk/src/model/primary_email_address_data.dart';
 import 'package:keiser_metrics_sdk/src/model/primary_email_address_response.dart';
@@ -624,6 +628,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return FacilityRelationshipData.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FacilityRelationshipNovaStaffInviteResponse':
           return FacilityRelationshipNovaStaffInviteResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'FacilityRelationshipOnboardingData':
+          return FacilityRelationshipOnboardingData.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'FacilityRelationshipOnboardingFacilityData':
+          return FacilityRelationshipOnboardingFacilityData.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'FacilityRelationshipOnboardingResponse':
+          return FacilityRelationshipOnboardingResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FacilityRelationshipRequestData':
           return FacilityRelationshipRequestData.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'FacilityRelationshipRequestListResponse':
@@ -847,6 +857,11 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return OauthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'OauthTokenResponse':
           return OauthTokenResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'OnboardingStepState':
+          
+          
+        case 'OnboardingStepStates':
+          return OnboardingStepStates.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PowerRegression':
           return PowerRegression.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PrimaryEmailAddressData':

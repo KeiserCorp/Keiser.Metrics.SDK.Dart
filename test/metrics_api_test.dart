@@ -1177,6 +1177,33 @@ void main() {
       // TODO
     });
 
+    // Clear the session user's staff onboarding progress at the session facility
+    //
+    // 1
+    //
+    //Future<FacilityRelationshipOnboardingResponse> facilityRelationshipOnboardingReset({ String apiVersion }) async
+    test('test facilityRelationshipOnboardingReset', () async {
+      // TODO
+    });
+
+    // Show the session user's staff onboarding progress at the session facility
+    //
+    // 1
+    //
+    //Future<FacilityRelationshipOnboardingResponse> facilityRelationshipOnboardingShow({ String apiVersion }) async
+    test('test facilityRelationshipOnboardingShow', () async {
+      // TODO
+    });
+
+    // Record the session user's staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
+    //
+    // 1
+    //
+    //Future<FacilityRelationshipOnboardingResponse> facilityRelationshipOnboardingUpdate({ bool closed, bool dismissed, String state, String step, String apiVersion }) async
+    test('test facilityRelationshipOnboardingUpdate', () async {
+      // TODO
+    });
+
     // Create a facility relationship request (Facility to User)
     //
     // 1
@@ -2770,7 +2797,7 @@ void main() {
       // TODO
     });
 
-    // Update a strength exercise variant
+    // Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
     //
     // 1
     //
@@ -3305,7 +3332,7 @@ void main() {
     //
     // 1
     //
-    //Future<StrengthMachineDataSetResponse> workoutSetCreate(String clientSetId, num userId, DateTime startedAt, MultipartFile workoutSetData, { String apiVersion, num exerciseId }) async
+    //Future<StrengthMachineDataSetResponse> workoutSetCreate(String clientSetId, num userId, DateTime startedAt, MultipartFile workoutSetData, { String apiVersion, num exerciseId, num exerciseVariantId }) async
     test('test workoutSetCreate', () async {
       // TODO
     });
@@ -3341,7 +3368,7 @@ void main() {
     //
     // 1
     //
-    //Future<StrengthMachineDataSetResponse> workoutSetUpdate(num strengthMachineDataSetId, num userId, MultipartFile workoutSetData, { String apiVersion, num exerciseId }) async
+    //Future<StrengthMachineDataSetResponse> workoutSetUpdate(num strengthMachineDataSetId, num userId, MultipartFile workoutSetData, { String apiVersion, num exerciseId, num exerciseVariantId }) async
     test('test workoutSetUpdate', () async {
       // TODO
     });

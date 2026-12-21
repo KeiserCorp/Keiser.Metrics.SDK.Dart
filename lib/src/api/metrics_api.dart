@@ -55,6 +55,7 @@ import 'package:keiser_metrics_sdk/src/model/facility_list_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_pin_login_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_profile_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_nova_staff_invite_response.dart';
+import 'package:keiser_metrics_sdk/src/model/facility_relationship_onboarding_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_request_list_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_request_response.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_relationship_response.dart';
@@ -5699,6 +5700,117 @@ class MetricsApi {
     );
     
     final FacilityRelationshipResponse _responseData = deserialize<FacilityRelationshipResponse, FacilityRelationshipResponse>(_response.data!, 'FacilityRelationshipResponse', growable: true);
+    return _responseData;
+    
+  }
+
+  /// Clear the session user&#39;s staff onboarding progress at the session facility
+  /// 1
+  ///
+  /// Parameters:
+  /// * [apiVersion] 
+  ///
+  /// Returns a [Future] containing a [Response] with a [FacilityRelationshipOnboardingResponse] as data
+  Future<FacilityRelationshipOnboardingResponse> facilityRelationshipOnboardingReset({ 
+    String? apiVersion,
+  }) async {
+    final _path = r'/facility/relationship/onboarding';
+    final _action = 'facilityRelationship:onboardingReset';
+    final _method = r'DELETE';
+
+    if (apiVersion == null) {
+      apiVersion = '1';
+    }
+
+    final _queryParameters = <String, dynamic>{
+      if (apiVersion != null) r'apiVersion': _encodeQueryParameter(apiVersion),
+    };
+    final _response = await connection.action(
+      path: _path,
+      action: _action,
+      method: _method,
+      queryParameters: _queryParameters,
+    );
+    
+    final FacilityRelationshipOnboardingResponse _responseData = deserialize<FacilityRelationshipOnboardingResponse, FacilityRelationshipOnboardingResponse>(_response.data!, 'FacilityRelationshipOnboardingResponse', growable: true);
+    return _responseData;
+    
+  }
+
+  /// Show the session user&#39;s staff onboarding progress at the session facility
+  /// 1
+  ///
+  /// Parameters:
+  /// * [apiVersion] 
+  ///
+  /// Returns a [Future] containing a [Response] with a [FacilityRelationshipOnboardingResponse] as data
+  Future<FacilityRelationshipOnboardingResponse> facilityRelationshipOnboardingShow({ 
+    String? apiVersion,
+  }) async {
+    final _path = r'/facility/relationship/onboarding';
+    final _action = 'facilityRelationship:onboardingShow';
+    final _method = r'GET';
+
+    if (apiVersion == null) {
+      apiVersion = '1';
+    }
+
+    final _queryParameters = <String, dynamic>{
+      if (apiVersion != null) r'apiVersion': _encodeQueryParameter(apiVersion),
+    };
+    final _response = await connection.action(
+      path: _path,
+      action: _action,
+      method: _method,
+      queryParameters: _queryParameters,
+    );
+    
+    final FacilityRelationshipOnboardingResponse _responseData = deserialize<FacilityRelationshipOnboardingResponse, FacilityRelationshipOnboardingResponse>(_response.data!, 'FacilityRelationshipOnboardingResponse', growable: true);
+    return _responseData;
+    
+  }
+
+  /// Record the session user&#39;s staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
+  /// 1
+  ///
+  /// Parameters:
+  /// * [closed] 
+  /// * [dismissed] 
+  /// * [state] - Allowed values: done, skipped
+  /// * [step] - Allowed values: facilitySettings, registerEquipment, inviteTeam, addMembers, coreTraining
+  /// * [apiVersion] 
+  ///
+  /// Returns a [Future] containing a [Response] with a [FacilityRelationshipOnboardingResponse] as data
+  Future<FacilityRelationshipOnboardingResponse> facilityRelationshipOnboardingUpdate({ 
+    bool? closed,
+    bool? dismissed,
+    String? state,
+    String? step,
+    String? apiVersion,
+  }) async {
+    final _path = r'/facility/relationship/onboarding';
+    final _action = 'facilityRelationship:onboardingUpdate';
+    final _method = r'PUT';
+
+    if (apiVersion == null) {
+      apiVersion = '1';
+    }
+
+    final _queryParameters = <String, dynamic>{
+      if (closed != null) r'closed': _encodeQueryParameter(closed),
+      if (dismissed != null) r'dismissed': _encodeQueryParameter(dismissed),
+      if (state != null) r'state': _encodeQueryParameter(state),
+      if (step != null) r'step': _encodeQueryParameter(step),
+      if (apiVersion != null) r'apiVersion': _encodeQueryParameter(apiVersion),
+    };
+    final _response = await connection.action(
+      path: _path,
+      action: _action,
+      method: _method,
+      queryParameters: _queryParameters,
+    );
+    
+    final FacilityRelationshipOnboardingResponse _responseData = deserialize<FacilityRelationshipOnboardingResponse, FacilityRelationshipOnboardingResponse>(_response.data!, 'FacilityRelationshipOnboardingResponse', growable: true);
     return _responseData;
     
   }
@@ -13715,7 +13827,7 @@ class MetricsApi {
     
   }
 
-  /// Update a strength exercise variant
+  /// Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
   /// 1
   ///
   /// Parameters:
@@ -16287,7 +16399,8 @@ class MetricsApi {
   /// * [startedAt] 
   /// * [workoutSetData] - gzip-compressed JSON (application/gzip)
   /// * [apiVersion] 
-  /// * [exerciseId] 
+  /// * [exerciseId] - Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves.
+  /// * [exerciseVariantId] - Strength exercise variant id. Takes precedence over exerciseId; the set's exercise is taken from the variant.
   ///
   /// Returns a [Future] containing a [Response] with a [StrengthMachineDataSetResponse] as data
   Future<StrengthMachineDataSetResponse> workoutSetCreate({ 
@@ -16297,6 +16410,7 @@ class MetricsApi {
     required MultipartFile workoutSetData,
     String? apiVersion,
     num? exerciseId,
+    num? exerciseVariantId,
   }) async {
     final _path = r'/workout-set';
     final _action = 'workoutSet:create';
@@ -16317,6 +16431,7 @@ class MetricsApi {
       r'userId': _encodeQueryParameter(userId),
       r'startedAt': _encodeQueryParameter(startedAt),
       if (exerciseId != null) r'exerciseId': _encodeQueryParameter(exerciseId),
+      if (exerciseVariantId != null) r'exerciseVariantId': _encodeQueryParameter(exerciseVariantId),
       r'workoutSetData': workoutSetData,
     };
     final _response = await connection.action(
@@ -16482,7 +16597,8 @@ class MetricsApi {
   /// * [userId] 
   /// * [workoutSetData] - gzip-compressed JSON (application/gzip)
   /// * [apiVersion] 
-  /// * [exerciseId] 
+  /// * [exerciseId] - Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves.
+  /// * [exerciseVariantId] - Strength exercise variant id. Takes precedence over exerciseId; the set's exercise is taken from the variant.
   ///
   /// Returns a [Future] containing a [Response] with a [StrengthMachineDataSetResponse] as data
   Future<StrengthMachineDataSetResponse> workoutSetUpdate({ 
@@ -16491,6 +16607,7 @@ class MetricsApi {
     required MultipartFile workoutSetData,
     String? apiVersion,
     num? exerciseId,
+    num? exerciseVariantId,
   }) async {
     final _path = r'/workout-set';
     final _action = 'workoutSet:update';
@@ -16510,6 +16627,7 @@ class MetricsApi {
       r'strengthMachineDataSetId': _encodeQueryParameter(strengthMachineDataSetId),
       r'userId': _encodeQueryParameter(userId),
       if (exerciseId != null) r'exerciseId': _encodeQueryParameter(exerciseId),
+      if (exerciseVariantId != null) r'exerciseVariantId': _encodeQueryParameter(exerciseVariantId),
       r'workoutSetData': workoutSetData,
     };
     final _response = await connection.action(

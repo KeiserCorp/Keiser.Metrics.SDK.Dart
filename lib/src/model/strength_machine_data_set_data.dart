@@ -12,6 +12,7 @@ import 'package:keiser_metrics_sdk/src/model/session_data.dart';
 import 'package:keiser_metrics_sdk/src/model/strength_machine_data.dart';
 import 'package:keiser_metrics_sdk/src/model/force_unit.dart';
 import 'package:keiser_metrics_sdk/src/model/a400_data_set_data.dart';
+import 'package:keiser_metrics_sdk/src/model/strength_exercise_variant_data.dart';
 import 'package:keiser_metrics_sdk/src/model/facility_strength_machine_data.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -78,6 +79,8 @@ class StrengthMachineDataSetData {
 
      this.strengthExercise,
 
+     this.strengthExerciseVariant,
+
      this.a500DataSet,
 
      this.a400DataSet,
@@ -87,6 +90,8 @@ class StrengthMachineDataSetData {
      this.profile,
 
      this.facilityStrengthMachine,
+
+     this.modelNumber,
   });
 
   @JsonKey(
@@ -391,6 +396,18 @@ class StrengthMachineDataSetData {
 
   @JsonKey(
     
+    name: r'strengthExerciseVariant',
+    required: false,
+    includeIfNull: false
+  )
+
+
+  final StrengthExerciseVariantData? strengthExerciseVariant;
+
+
+
+  @JsonKey(
+    
     name: r'a500DataSet',
     required: false,
     includeIfNull: false
@@ -449,6 +466,18 @@ class StrengthMachineDataSetData {
 
 
 
+  @JsonKey(
+    
+    name: r'modelNumber',
+    required: false,
+    includeIfNull: false
+  )
+
+
+  final String? modelNumber;
+
+
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is StrengthMachineDataSetData &&
      other.id == id &&
@@ -476,11 +505,13 @@ class StrengthMachineDataSetData {
      other.test == test &&
      other.strengthMachine == strengthMachine &&
      other.strengthExercise == strengthExercise &&
+     other.strengthExerciseVariant == strengthExerciseVariant &&
      other.a500DataSet == a500DataSet &&
      other.a400DataSet == a400DataSet &&
      other.session == session &&
      other.profile == profile &&
-     other.facilityStrengthMachine == facilityStrengthMachine;
+     other.facilityStrengthMachine == facilityStrengthMachine &&
+     other.modelNumber == modelNumber;
 
   @override
   int get hashCode =>
@@ -509,11 +540,13 @@ class StrengthMachineDataSetData {
     test.hashCode +
     strengthMachine.hashCode +
     strengthExercise.hashCode +
+    strengthExerciseVariant.hashCode +
     a500DataSet.hashCode +
     a400DataSet.hashCode +
     session.hashCode +
     profile.hashCode +
-    facilityStrengthMachine.hashCode;
+    facilityStrengthMachine.hashCode +
+    modelNumber.hashCode;
 
   factory StrengthMachineDataSetData.fromJson(Map<String, dynamic> json) => _$StrengthMachineDataSetDataFromJson(json);
 

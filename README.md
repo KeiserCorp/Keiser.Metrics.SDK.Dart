@@ -13,7 +13,7 @@ This SDK facilitates communication between a client system (_ie: phone app, webs
 To use the package from [pub.dev](https://pub.dev), please include the following in pubspec.yaml
 ```yaml
 dependencies:
-  keiser_metrics_sdk: 5.10.1
+  keiser_metrics_sdk: 5.11.0
 ```
 
 ### Github
@@ -198,6 +198,9 @@ Method | HTTP request | Description
 [**facilityRelationshipNovaStaffInvite**](doc/MetricsApi.md#facilityrelationshipnovastaffinvite) | **POST** /facility/relationship/nova/staff/invite | Invite a nova staff member by email
 [**facilityRelationshipNovaStaffReactivate**](doc/MetricsApi.md#facilityrelationshipnovastaffreactivate) | **POST** /facility/relationship/nova/staff/{facilityRelationshipId}/reactivate | Reactivate a facility relationship
 [**facilityRelationshipNovaStaffUpdate**](doc/MetricsApi.md#facilityrelationshipnovastaffupdate) | **PUT** /facility/relationship/nova/staff/{facilityRelationshipId} | Update a Nova staff relationship and profile fields
+[**facilityRelationshipOnboardingReset**](doc/MetricsApi.md#facilityrelationshiponboardingreset) | **DELETE** /facility/relationship/onboarding | Clear the session user&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingShow**](doc/MetricsApi.md#facilityrelationshiponboardingshow) | **GET** /facility/relationship/onboarding | Show the session user&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingUpdate**](doc/MetricsApi.md#facilityrelationshiponboardingupdate) | **PUT** /facility/relationship/onboarding | Record the session user&#39;s staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
 [**facilityRelationshipRequestFacilityCreate**](doc/MetricsApi.md#facilityrelationshiprequestfacilitycreate) | **POST** /facility/relationship-request | Create a facility relationship request (Facility to User)
 [**facilityRelationshipRequestFacilityList**](doc/MetricsApi.md#facilityrelationshiprequestfacilitylist) | **GET** /facility/relationship-request/list | List facility relationship requests (User to Facility)
 [**facilityRelationshipRequestFacilityShow**](doc/MetricsApi.md#facilityrelationshiprequestfacilityshow) | **GET** /facility/relationship-request | Show a facility relationship request (User to Facility)
@@ -375,7 +378,7 @@ Method | HTTP request | Description
 [**strengthExerciseVariantDelete**](doc/MetricsApi.md#strengthexercisevariantdelete) | **DELETE** /strength-exercise/variant/{id} | Delete a strength exercise variant
 [**strengthExerciseVariantList**](doc/MetricsApi.md#strengthexercisevariantlist) | **GET** /strength-exercise/variant/list | List strength exercise variants
 [**strengthExerciseVariantShow**](doc/MetricsApi.md#strengthexercisevariantshow) | **GET** /strength-exercise/variant | Show a strength exercise variant
-[**strengthExerciseVariantUpdate**](doc/MetricsApi.md#strengthexercisevariantupdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant
+[**strengthExerciseVariantUpdate**](doc/MetricsApi.md#strengthexercisevariantupdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
 [**strengthMachineDataSetCreate**](doc/MetricsApi.md#strengthmachinedatasetcreate) | **POST** /strength-machine-data-set | Create a strength machine data set
 [**strengthMachineDataSetCreateA500**](doc/MetricsApi.md#strengthmachinedatasetcreatea500) | **POST** /strength-machine-data-set/a500 | Create a strength machine data set from an A500 machine
 [**strengthMachineDataSetDelete**](doc/MetricsApi.md#strengthmachinedatasetdelete) | **DELETE** /strength-machine-data-set/{id} | Delete a strength machine data set
@@ -575,6 +578,9 @@ Method | HTTP request | Description
  - [FacilityProfileResponse](doc/FacilityProfileResponse.md)
  - [FacilityRelationshipData](doc/FacilityRelationshipData.md)
  - [FacilityRelationshipNovaStaffInviteResponse](doc/FacilityRelationshipNovaStaffInviteResponse.md)
+ - [FacilityRelationshipOnboardingData](doc/FacilityRelationshipOnboardingData.md)
+ - [FacilityRelationshipOnboardingFacilityData](doc/FacilityRelationshipOnboardingFacilityData.md)
+ - [FacilityRelationshipOnboardingResponse](doc/FacilityRelationshipOnboardingResponse.md)
  - [FacilityRelationshipRequestData](doc/FacilityRelationshipRequestData.md)
  - [FacilityRelationshipRequestListResponse](doc/FacilityRelationshipRequestListResponse.md)
  - [FacilityRelationshipRequestListResponseMeta](doc/FacilityRelationshipRequestListResponseMeta.md)
@@ -677,6 +683,8 @@ Method | HTTP request | Description
  - [OAuthServiceSorting](doc/OAuthServiceSorting.md)
  - [OauthResponse](doc/OauthResponse.md)
  - [OauthTokenResponse](doc/OauthTokenResponse.md)
+ - [OnboardingStepState](doc/OnboardingStepState.md)
+ - [OnboardingStepStates](doc/OnboardingStepStates.md)
  - [PowerRegression](doc/PowerRegression.md)
  - [PrimaryEmailAddressData](doc/PrimaryEmailAddressData.md)
  - [PrimaryEmailAddressResponse](doc/PrimaryEmailAddressResponse.md)
